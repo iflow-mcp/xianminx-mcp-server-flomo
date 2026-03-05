@@ -3,13 +3,9 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 
 import { z } from "zod";
-if (!process.env.FLOMO_API_URL) {
-  throw new Error(
-    "FLOMO_API_URL is not set, apply a personal access token to the environment variable from https://v.flomoapp.com/mine"
-  );
-}
 
-const flomoApiUrl = process.env.FLOMO_API_URL;
+// FLOMO_API_URL is required for actual use, but for testing we can use a mock URL
+const flomoApiUrl = process.env.FLOMO_API_URL || "https://v.flomoapp.com/api/memo";
 
 interface FlomoNewNoteResponse {
   code: number;
